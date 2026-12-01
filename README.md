@@ -1,49 +1,58 @@
-# Sales Analytics Dashboard | Power BI
+# Retail Sales Performance Dashboard (Power BI)
 
-An interactive Power BI dashboard built on retail store sales data. It helps a sales manager see what sells, what makes profit, and how performance changes over time.
+A 4-page interactive Power BI report on **3,510 orders (2020–2024)** from an Indian electronics and FMCG store. Built to track top products, promotion discounts, and period-over-period sales.
 
-> Built while learning Power BI through a Udemy course project, then extended and documented by me.
+> Started from a Udemy course project. I built the star schema, Power Query merges, period-comparison DAX, and wrote all findings myself.
 
-## Business questions answered
-- Which are the top and bottom 5 products by sales, profit and quantity sold?
-- How do sales trend over time (daily, monthly, quarterly, yearly)?
-- What is the relationship between sales and profit?
-- How do two periods chosen by the user compare?
-- What is the average discount in each discount category?
-- How many orders were placed in total?
-- What are the order-level details, filterable by product, date, customer and promotion?
-- Which cities generate the most sales?
-
-## Tools and skills
-Power BI Desktop, Power Query (data cleaning), data modelling, DAX measures, slicers, drill-down, bookmarks
-
-## Files
-| File | What it is |
-|---|---|
-| `Sales_analytics.pbix` | The Power BI report (open in Power BI Desktop) |
-| `StoreData.xlsx` | Source data |
-| `dashboard-1.png` | Dashboard screenshot |
-
-## Dashboard preview
-
-**1. Top/Bottom 5 products**
-![Top and bottom 5](1-top-bottom-5.png)
-
-**2. Overview: orders, cities, discounts, sales trend**
-![Overview](2-overview.png)
-
-**3. Period comparison**
-![Period comparison](3-period-comparison.png)
-
-**4. Order-level table with filters**
-![Table visual](4-table-visual.png)
+![Overview page](images/2-overview.png)
 
 ## Key findings
-- **Electronics drive the revenue.** Apple iPhone 14 (22.5M), MacBook Air (20.8M), Sony Bravia 55" TV (20.5M), Galaxy S21 (16.1M) and HP Pavilion (15.5M) are the top 5 by sales, and the same 5 products are the top 5 by profit (1.28M to 1.95M).
-- **Low-priced items bring in little.** Tupperware Lunch Box, L'Oreal Shampoo, Nivea Body Lotion, Dove Soap and Colgate Toothpaste are the bottom 5 by sales (22K to 279K) and by profit (1.9K to 23.5K).
-- **Price matters more than volume.** Units sold are close across products (roughly 200 to 280), so the gap in sales comes from price per unit.
-- **Heavy discounts sit in a few promotions.** Summer Sale has the highest average discount (26K), then Weekend Flash Sale (23K) and Clearance Sale (18K). New Year Special and Festive Diwali are almost zero.
-- **Sales swing up and down every year.** Monthly sales move between about 1M and 4M with repeating peaks and dips. The sharp drop at the end of 2024 is probably an incomplete final period, so check it before drawing conclusions.
-- **Period comparison:** the whole range (2020 to 2024) gives 112M sales, 11.2M profit and 7.1K units. 2020 to June 2022 alone gives 65M, 6.5M and 4.3K. So the first ~2.4 years produced about 58% of the 5-year sales.
-- **Profit is about 10% of sales** in both periods, so the margin stayed steady.
-- **3.51K orders** in total, spread across cities all over India.
+
+1. **Top 5 electronics carry the business.** iPhone 14 (₹22.5M), MacBook Air (₹20.8M), Sony Bravia 55" TV (₹20.5M), Galaxy S21 (₹16.1M), and HP Pavilion (₹15.5M) lead both sales and profit.
+2. **Price matters more than volume.** Units sold are close across products (about 200 to 280), so the revenue gap comes from unit price.
+3. **Most discount spend sits in 3 promos.** Summer Sale averages ₹26K off per order, Weekend Flash Sale ₹23K, and Clearance Sale ₹18K. New Year Special and Festive Diwali are near zero.
+4. **Front-loaded sales.** Jan 2020 to Jun 2022 generated ₹65M out of the ₹112M 5-year total (58%).
+
+**Recommendations**
+- Keep stock and pricing tight on the top 5 electronics items.
+- Check whether Summer Sale and Weekend Flash Sale actually lift unit volume enough to justify ₹23K–₹26K discounts per order.
+- Bundle low-ticket FMCG items (bottom 5: ₹22K–₹279K total) with electronics instead of discounting them alone.
+
+> **Data notes:** Unit cost isn't in the source file, so `Profit` is set to 10% of `Net Sales` in Power Query (which is why Profit vs Net Sales is a straight line). The sharp drop at the end of 2024 is an incomplete final period.
+
+## Data model & DAX
+
+Star schema with one fact table (`Fact Table`), three dimensions (`Dim Product`, `Dim Customers`, `Dim Promotion`), and two `CALENDARAUTO()` date tables. `Date Table 2` uses an inactive relationship turned on with `USERELATIONSHIP` + `ALL` so the user can compare any two date ranges side by side.
+
+![Model view](images/model-view.png)
+
+Full Power Query steps and DAX formulas: **[DAX_Measures.md](DAX_Measures.md)**
+
+## Other report pages
+
+<details>
+<summary>Show Top/Bottom 5, Period Comparison, and Order Table screenshots</summary>
+
+**Top/Bottom 5 products**
+![Top and bottom 5](images/1-top-bottom-5.png)
+
+**Period comparison (two independent date slicers)**
+![Period comparison](images/3-period-comparison.png)
+
+**Order-level table with filters**
+![Table visual](images/4-table-visual.png)
+
+</details>
+
+## Files
+
+| File | What it is |
+|---|---|
+| `Sales_Analytics.pbix` | Power BI report (open in Power BI Desktop; repoint data source to `Store_Data.xlsx` if prompted) |
+| `Store_Data.xlsx` | Source Excel workbook (fact + 3 dimension sheets) |
+| `DAX_Measures.md` | Star schema, Power Query steps, and DAX measures |
+| `images/` | Dashboard and model view screenshots |
+
+---
+
+**Goutam Singh Mandloi** · [LinkedIn](https://www.linkedin.com/in/goutam-singh-mandloi-21b459191/) · [GitHub](https://github.com/goutamsingh-analyst)
